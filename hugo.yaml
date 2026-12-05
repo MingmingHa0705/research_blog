@@ -1,0 +1,43 @@
+baseURL: "https://mingmingha0705.github.io/research_blog/"
+locale: "zh-cn"
+title: "Ethan's Research Notes"
+enableRobotsTXT: true
+enableEmoji: true
+
+pagination:
+  pagerSize: 8
+
+taxonomies:
+  tag: tags
+  category: categories
+
+params:
+  description: "推荐系统、模型结构与 Scaling ROI 的研究笔记"
+  author: "Ethan Ha"
+
+markup:
+  goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block:
+            - ['\\[', '\\]']
+            - ['$$', '$$']
+          inline:
+            - ['\\(', '\\)']
+            - ['$', '$']
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+    style: github-dark
+
+menus:
+  main:
+    - name: "博客文章"
+      pageRef: "/posts"
+      weight: 10
+    - name: "主题标签"
+      pageRef: "/tags"
+      weight: 20

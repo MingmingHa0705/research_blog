@@ -1,0 +1,20 @@
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} 首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>{{ site.Title }}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="主导航">
+      {{ range site.Menus.main }}
+        <a href="{{ .URL }}" {{ if $.IsMenuCurrent "main" . }}aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+      <button class="theme-toggle" type="button" aria-label="切换深浅主题">
+        <span class="theme-light" aria-hidden="true">☼</span>
+        <span class="theme-dark" aria-hidden="true">◐</span>
+      </button>
+    </nav>
+  </div>
+</header>

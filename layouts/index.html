@@ -1,0 +1,39 @@
+{{ define "main" }}
+<section class="journal-home">
+  <header class="journal-masthead">
+    <h1>{{ site.Title }}</h1>
+    <nav aria-label="首页导航">
+      {{ range site.Menus.main }}
+      <a href="{{ .URL }}">{{ .Name }}</a>
+      {{ end }}
+    </nav>
+  </header>
+
+  <div class="journal-body">
+    <aside class="journal-sidebar">
+      <div class="profile-visual" role="img" aria-label="Ethan Ha 的个人插画"></div>
+      <p class="author-name"><strong>{{ site.Params.author }}</strong></p>
+      <nav aria-label="辅助导航">
+        <a href="{{ site.Home.RelPermalink }}">首页</a>
+        {{ range site.Menus.main }}
+        <a href="{{ .URL }}">{{ .Name }}</a>
+        {{ end }}
+        <a href="https://scholar.google.com/citations?user=J66ui5YAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      </nav>
+    </aside>
+
+    <div class="journal-list" aria-label="文章列表">
+      {{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+      {{ range $posts }}
+      <article class="journal-entry">
+        <a href="{{ .RelPermalink }}" aria-label="阅读：{{ .Title }}">
+          <h2>{{ .Title }}</h2>
+          <p>{{ .Summary | plainify | truncate 150 }}</p>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+        </a>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

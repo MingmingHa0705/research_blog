@@ -1,0 +1,20 @@
+{{ define "main" }}
+<header class="page-header section-shell">
+  <p class="eyebrow"><span></span> {{ if eq .Section "posts" }}RESEARCH ARCHIVE{{ else }}TOPIC INDEX{{ end }}</p>
+  <h1>{{ .Title }}</h1>
+  <p>{{ with .Description }}{{ . }}{{ else }}按时间与主题整理的模型研究笔记。{{ end }}</p>
+</header>
+<section class="archive section-shell">
+  {{ range .Pages.ByDate.Reverse }}
+  <article class="archive-row">
+    <div class="archive-date">{{ .Date.Format "2006" }}<span>{{ .Date.Format "01.02" }}</span></div>
+    <div class="archive-body">
+      <div class="tag-row">{{ with .Params.tags }}{{ range first 3 . }}<span>{{ . }}</span>{{ end }}{{ end }}</div>
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p>{{ .Summary | plainify | truncate 150 }}</p>
+    </div>
+    <a class="archive-arrow" href="{{ .RelPermalink }}" aria-label="阅读 {{ .Title }}">→</a>
+  </article>
+  {{ end }}
+</section>
+{{ end }}

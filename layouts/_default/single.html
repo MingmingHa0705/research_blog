@@ -1,0 +1,23 @@
+{{ define "main" }}
+<article class="article-shell">
+  <header class="article-header">
+    <h1>{{ .Title }}</h1>
+    <p class="article-deck">{{ .Description }}</p>
+    <div class="article-meta">
+      <span>{{ .Date.Format "2006 年 01 月 02 日" }}</span>
+      <span>{{ .WordCount }} 字</span>
+      <span id="busuanzi_container_page_pv" class="article-views">
+        阅读 <span id="busuanzi_value_page_pv">--</span> 次
+      </span>
+    </div>
+  </header>
+  {{ if .Params.featured }}
+  <figure class="article-cover"><img src="{{ .Params.featured }}" alt="{{ .Title }} 的结构示意图"></figure>
+  {{ end }}
+  <div class="article-layout">
+    <aside class="toc"><p>CONTENTS</p>{{ .TableOfContents }}</aside>
+    <div class="article-content">{{ .Content }}</div>
+  </div>
+</article>
+<script src="https://cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js" defer></script>
+{{ end }}
