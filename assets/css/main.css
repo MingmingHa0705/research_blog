@@ -198,7 +198,7 @@ button { font: inherit; }
 .nav-toggle span { display: block; height: 2px; margin: 5px 0; background: var(--ink); }
 
 .hero { position: relative; min-height: min(760px, calc(100vh - 68px)); overflow: hidden; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
-.hero-art { position: absolute; inset: 0; background: url('/images/dahm-structure.png') center 72% / min(1500px, 110vw) auto no-repeat; opacity: .7; filter: saturate(.8); }
+.hero-art { position: absolute; inset: 0; background: var(--structure-image) center 72% / min(1500px, 110vw) auto no-repeat; opacity: .7; filter: saturate(.8); }
 .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 94%, transparent) 42%, color-mix(in srgb, var(--bg) 50%, transparent) 72%, color-mix(in srgb, var(--bg) 78%, transparent) 100%); }
 .hero-content { position: relative; z-index: 2; width: min(var(--max), calc(100% - 48px)); margin: 0 auto; padding: 80px 0 130px; }
 .eyebrow { margin: 0 0 18px; color: var(--muted); font-family: "DM Mono", monospace; font-size: 12px; font-weight: 500; }
@@ -298,7 +298,7 @@ button { font: inherit; }
 .not-found > span { color: var(--red); font-family: "DM Mono", monospace; font-size: 70px; }
 
 .simple-hero { position: relative; min-height: 430px; overflow: hidden; border-bottom: 1px solid var(--line); }
-.simple-hero-art { position: absolute; inset: 35% 0 0; background: url('/images/dahm-structure.png') center / min(1500px, 110vw) auto no-repeat; opacity: .12; }
+.simple-hero-art { position: absolute; inset: 35% 0 0; background: var(--structure-image) center / min(1500px, 110vw) auto no-repeat; opacity: .12; }
 .simple-hero-inner { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 105px 24px 70px; }
 .simple-hero h1 { margin: 0; max-width: 1000px; font-size: clamp(72px, 11vw, 142px); line-height: .9; font-weight: 700; }
 .simple-hero-inner > p:last-child { margin: 35px 0 0; color: var(--muted); font-size: 19px; }
@@ -334,7 +334,7 @@ button { font: inherit; }
 [data-palette="original"] [data-journal-palette="original"], [data-palette="d"] [data-journal-palette="d"] { outline: 2px solid var(--journal-heading); outline-offset: 2px; }
 .journal-body { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 62px; max-width: 1080px; margin: 0 auto; padding-top: 68px; }
 .journal-sidebar { color: var(--journal-copy); font-family: "Noto Serif SC", Georgia, serif; }
-.profile-visual { width: 120px; height: 120px; margin-bottom: 16px; border: 1px solid #d7dce2; border-radius: 50%; background: #f4f6f8 url('/images/IMG_7058.PNG') 60% center / cover no-repeat; }
+.profile-visual { width: 120px; height: 120px; margin-bottom: 16px; border: 1px solid #d7dce2; border-radius: 50%; background: #f4f6f8 var(--profile-image) 60% center / cover no-repeat; }
 .journal-sidebar p { margin: 0 0 20px; font-size: 18px; }
 .journal-sidebar .author-name strong { font-weight: 600; }
 .journal-sidebar nav { display: grid; justify-items: start; gap: 8px; }

@@ -8,6 +8,12 @@
   <title>{{ if .IsHome }}{{ site.Title }} · 模型结构与扩展研究{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   {{ $style := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+  <style>
+    :root {
+      --profile-image: url("{{ "images/IMG_7058.PNG" | relURL }}");
+      --structure-image: url("{{ "images/dahm-structure.png" | relURL }}");
+    }
+  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
