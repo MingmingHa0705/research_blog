@@ -6,9 +6,15 @@
     <div class="article-meta">
       <span>{{ .Date.Format "2006 年 01 月 02 日" }}</span>
       <span>{{ .WordCount }} 字</span>
-      <span id="busuanzi_container_page_pv" class="article-views">
-        阅读 <span id="busuanzi_value_page_pv">--</span> 次
-      </span>
+      {{ if hugo.IsServer }}
+      <span class="article-views">阅读 本地预览</span>
+      {{ else }}
+      {{ $counterPath := strings.TrimPrefix "https://" .Permalink }}
+      {{ $counterPath = strings.TrimSuffix "/" $counterPath }}
+      <a class="article-views" href="https://hits.sh/{{ $counterPath }}/" target="_blank" rel="noopener noreferrer" aria-label="查看本文阅读统计">
+        <img src="https://hits.sh/{{ $counterPath }}.svg?label=%E9%98%85%E8%AF%BB&amp;color=315a8c&amp;labelColor=7d8ea6&amp;style=flat" alt="本文阅读次数">
+      </a>
+      {{ end }}
     </div>
   </header>
   {{ if .Params.featured }}
@@ -19,5 +25,4 @@
     <div class="article-content">{{ .Content }}</div>
   </div>
 </article>
-<script src="https://cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js" defer></script>
 {{ end }}

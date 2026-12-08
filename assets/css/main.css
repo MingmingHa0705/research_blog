@@ -256,6 +256,8 @@ button { font: inherit; }
 .article-header h1 { margin: 25px 0 20px; font-size: clamp(36px, 5vw, 56px); line-height: 1.15; }
 .article-deck { max-width: 720px; margin: 0 auto; color: var(--muted); font-size: 19px; }
 .article-meta { display: flex; justify-content: center; gap: 20px; margin-top: 25px; color: var(--muted); font-family: "DM Mono", monospace; font-size: 11px; }
+.article-views { display: inline-flex; align-items: center; min-height: 20px; border: 0; }
+.article-views img { display: block; width: auto; max-width: none; height: 20px; }
 .article-views { min-width: 74px; font-variant-numeric: tabular-nums; }
 .math-table-wrap { max-width: 100%; margin: 28px 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .article-content .math-table { width: 100%; min-width: 840px; margin: 0; border-collapse: collapse; font-size: 14px; }
@@ -342,7 +344,7 @@ button { font: inherit; }
 .journal-list { min-width: 0; }
 .journal-entry { position: relative; padding: 0 0 40px; margin-bottom: 40px; border-bottom: 1px solid var(--journal-divider); }
 .journal-entry a { display: block; }
-.journal-entry h2 { max-width: 800px; margin: 0 0 14px; color: var(--journal-heading); font-family: "Noto Sans SC", system-ui, sans-serif; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.3; font-weight: 700; letter-spacing: 0; text-wrap: balance; transition: color .2s ease; }
+.journal-entry h2 { max-width: 100%; margin: 0 0 14px; color: var(--journal-heading); font-family: "Noto Sans SC", system-ui, sans-serif; font-size: 26px; line-height: 1.3; font-weight: 700; letter-spacing: 0; white-space: nowrap; transition: color .2s ease; }
 .journal-entry h2::after { display: none; }
 .journal-entry a:hover h2 { color: var(--journal-hover); transform: none; }
 .journal-entry p { max-width: 780px; margin: 0 0 20px; color: var(--journal-copy); font-family: "Noto Serif SC", Georgia, serif; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.7; }
@@ -385,6 +387,7 @@ button { font: inherit; }
   .note-row { grid-template-columns: 38px minmax(0, 1fr) 28px; gap: 12px; }
   .note-meta { grid-column: 2; grid-row: 2; display: flex; align-items: center; justify-content: space-between; }
   .note-arrow { grid-column: 3; grid-row: 1 / span 2; }
+  .journal-entry h2 { white-space: normal; }
 }
 
 @media (max-width: 480px) {
