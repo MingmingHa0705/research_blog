@@ -1,29 +1,18 @@
 ---
-title: "UniMixer：把推荐系统的三条 Scaling 路径统一起来"
-description: "Attention、TokenMixer 与 FM 看似不同，本质上都可以拆成局部特征变换与全局交互模式。"
-draft: true
-date: 2026-12-02T12:00:00+08:00
+title: "UniMixer：TokenMixer/Attention/FM之间的联系"
+date: 2026-05-02
 weight: 5
-tags: ["UniMixer", "Scaling Laws", "Recommendation Systems"]
+tags: ["Recommendation Systems", "Rank Model", "UniMixer", "Scaling Laws", "Feature Interaction"]
 categories: ["Architecture"]
-summary: "UniMixer 将 Attention、TokenMixer 和 FM 放进统一的局部/全局 mixing 框架，并通过可学习的结构化矩阵提升参数与计算的 Scaling ROI。"
+summary: "TokenMixer/Attention/FM三种主流scaling交互方式的区别和联系"
 ---
 
-大语言模型让 Scaling Laws 成为模型设计中的核心叙事：更多参数、更多数据和更多计算，通常能够带来持续而可预测的性能提升。但在推荐系统中，“把模型做大”远比在语言模型里复杂。
+当前精排模型scaling主要沿三条路线扩展：
+- **基于Attention框架**：用 token-specific 的 Q/K/V 投影学习动态交互，如HiFormer、OneTrans等。
+- **基于TokenMixer框架**：用规则化重排实现高效的跨 token mixing，如RankMixer、TokenMixer-Large等。
+- **基于FM框架**：显式构造二阶交互，再通过堆叠与压缩扩展高阶能力，如Wukong、Kunlun等。
 
-原因并不只是推荐数据更加稀疏。语言模型中的 token 共享统一的表示空间，而推荐模型同时接收用户画像、商品属性、行为序列、查询特征和各种交叉特征。不同 field 的语义空间高度异构，模型需要解决的首先是**异构特征如何交互**，然后才是如何沿参数量、计算量和深度建立稳定的 scaling 曲线。
-
-当前的大型推荐模型主要沿三条路线扩展：
-
-- **Attention-based**：用 token-specific 的 Q/K/V 投影学习动态交互。
-- **TokenMixer-based**：用规则化重排实现高效的跨 token mixing。
-- **FM-based**：显式构造二阶交互，再通过堆叠与压缩扩展高阶能力。
-
-这三类方法看上去拥有完全不同的结构。论文 [UniMixer: A Unified Architecture for Scaling Laws in Recommendation Systems](https://arxiv.org/abs/2604.00590) 提出的核心问题是：**它们是否可以被理解为同一种计算结构的不同参数化？**
-
-## 1. 推荐系统为什么需要自己的 Scaling Block
-
-直接把 Transformer 搬到推荐任务中并不理想。Self-Attention 默认所有 token 可以投影到共享的 Q/K/V 空间，并通过内积比较相似度；推荐特征却来自不同语义域，用户年龄、商品类目、历史行为和查询词之间并不存在天然统一的坐标系。
+## 1. 
 
 ### 1.1 Attention：表达力强，但代价不小
 
@@ -181,33 +170,7 @@ $$
 
 实验中，RankMixer 从 2 层增加到 4 层后性能下降，而 UniMixer-Lite 从 2、4 到 8 个 block 仍保持提升。4-block UniMixer-Lite 相比 2-block 版本，AUC 和 UAUC 分别提高约 0.1575% 和 0.1818%。这一结果说明，对 UniMixer-Lite 而言，**沿深度 scaling 比单纯沿宽度增加容量更有效**。
 
-## 8. Scaling Law：重要的不只是绝对 AUC
 
-论文使用快手广告投放场景中超过 7 亿条用户样本进行训练，数据覆盖数值、ID、交叉和序列等数百个异构特征。离线指标包括 AUC、UAUC、参数量和 FLOPs。
-
-在约一亿参数的对比中，UniMixer 与 UniMixer-Lite 在更小参数预算下超过 Heterogeneous Attention、HiFormer、Wukong、FAT、RankMixer 和 TokenMixer-Large。更值得关注的是，三类模型都呈现出清晰的幂律 scaling 趋势：
-
-$$
-\Delta\mathrm{AUC}=a\cdot C^\alpha,
-$$
-
-其中 $C$ 可以是参数量或 FLOPs，$\alpha$ 决定性能随计算资源增长的斜率。
-
-按参数量拟合时，RankMixer、UniMixer 和 UniMixer-Lite 的指数分别约为：
-
-$$
-0.1160,\qquad 0.1320,\qquad 0.1419.
-$$
-
-按 FLOPs 拟合时，三者的指数约为：
-
-$$
-0.1166,\qquad 0.1257,\qquad 0.1353.
-$$
-
-UniMixer-Lite 同时获得最大的 scaling 系数和指数。这意味着它的优势不仅是当前点位上的 AUC 更高，而且**每增加一单位模型容量，能够获得更高的边际收益**。
-
-线上 A/B 测试进一步在多个快手广告场景中验证该架构。以 30 天累计活跃天数（CAD）衡量用户参与度，多个场景的 D1-D30 CAD 平均提升超过 15%。
 
 ## 9. 对推荐模型设计的启示
 
@@ -225,14 +188,4 @@ Attention 的输入相关全局 mixing 提供强表达力，但也引入计算�
 
 双随机性、稀疏性和对称性看似缩小了函数空间，却提高了优化稳定性和交互可辨识性。低温矩阵带来的性能收益表明，在推荐特征交互中，明确而稀疏的路由可能比无约束稠密交互更有效。
 
-## 10. 开放问题
-
-UniMixer 已经统一了特征交互层面的三条 scaling 路径，但仍有几条值得继续探索的方向：
-
-- 全局 mixing 是否应根据样本、任务或场景动态切换？
-- block size、基矩阵数量、低秩 rank 和深度能否由 Scaling ROI 自动搜索？
-- 特征交互与长序列建模能否共享同一套局部/全局 mixing 表达？
-- 在生成式推荐中，结构化 mixing 能否替代部分昂贵 Attention？
-
-这篇论文给出的答案不是“Attention、TokenMixer 和 FM 谁更好”，而是更基础的一层：**它们都是局部表示变换与全局信息混合的不同组合。** 一旦站在这个统一视角上，推荐系统的 scaling block 就不再是几个离散架构，而成为一个可以围绕性能、参数、FLOPs 和训练稳定性共同优化的连续设计空间。
 
